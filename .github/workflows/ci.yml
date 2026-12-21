@@ -8,8 +8,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run unit & live OSV check
-        run: |
-          python3 -m py_compile osv_audit.py
-          printf "requests==2.19.0\n" > /tmp/req.txt
-          python3 osv_audit.py /tmp/req.txt --json || true
+      - run: python3 -m unittest -v test_osv_audit.py
