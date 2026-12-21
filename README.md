@@ -1,12 +1,15 @@
 # osv-lock-audit
 
-Zero-dependency Python CLI for auditing `requirements.txt` and `package-lock.json` against live [OSV.dev](https://osv.dev) advisories (`CVE`, `GHSA`, `PYSEC`).
+Reproducible OSV.dev supply-chain lockfile auditor for `requirements.txt` and `package-lock.json` with SARIF 2.1.0 output and a live Cloudflare Worker API.
 
-## Usage
+## Live API
+`POST https://an-nadia-osv-audit.moonlightlabs.workers.dev/v1/audit`
 
-```bash
-python3 osv_audit.py requirements.txt
-python3 osv_audit.py package-lock.json --json
+```json
+{"packages": [{"ecosystem": "PyPI", "name": "requests", "version": "2.19.0"}]}
 ```
 
-Exit code is `1` if any vulnerable packages are found, `0` otherwise.
+## CLI Usage
+```bash
+python3 osv_audit.py --requirements requirements.txt --sarif results.sarif
+```
